@@ -20,6 +20,20 @@ What you can do with the results:
 - **Move duplicates to a folder**, so you can look at them before deleting them.
 - **CSV report** that opens in Excel.
 
+## Screenshots
+
+**Two folders, A and B:** duplicates are grouped, and the file being kept is ticked.
+
+![Two folders](screenshots/main.png)
+
+| Photo preview | Only in B |
+|---|---|
+| ![Photo preview](screenshots/photo-preview.png) | ![Only in B](screenshots/only-in-b.png) |
+
+**Collect what I keep:** before anything is copied you see what will happen and whether it fits.
+
+![Collect what I keep](screenshots/collect.png)
+
 ## Safety
 
 - FallenDupes never deletes anything permanently.
