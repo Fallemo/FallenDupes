@@ -1,30 +1,30 @@
 # FallenDupes
 
 Find duplicate files by **content**, not by name, on **Windows and macOS** (Intel and Apple Silicon).
-The interface is in Romanian.
+The app speaks **English and Romanian**: switch with the RO / EN toggle in the top right.
+
+**[English](#english)** · **[Română](#română)** · **[Download / Descarcă](../../releases/latest)**
 
 ![FallenDupes](screenshots/main.png)
 
-## What it does
+---
+
+## English
+
+### What it does
 
 - **One folder:** finds duplicates inside a folder and its subfolders (you choose how many levels).
 - **Two folders (A and B):** shows what is in both, what is only in A and what is only in B. Handy for checking a backup or an external drive.
 - Compares file contents (size, then a quick hash, then a full hash). A renamed photo is still found. Two files with the same name but different content are not duplicates.
-- Works for any file type: photos, music, documents, videos. Photos get a preview.
+- Works for any file type: photos, music, documents, videos. Photos get thumbnails and a preview.
 - In each group one file is kept automatically (oldest; with two folders, the one in A). You can change the rule or tick files yourself.
 
 What you can do with the results:
 
-- **Collect what I keep** (*Adună ce păstrez*): copies everything you keep (unique files plus one copy from each group) into a new folder, for example on a bigger drive. The folder structure is preserved, every copy is verified, nothing is overwritten (a different file with the same name becomes `name (2)`), and the originals are not touched. If it stops halfway, run it again and it carries on where it left off.
-- **Move duplicates to the Trash / Recycle Bin.**
+- **Collect what I keep:** copies everything you keep (unique files plus one copy from each group) into a new folder, for example on a bigger drive. The folder structure is preserved, every copy is verified, nothing is overwritten (a different file with the same name becomes `name (2)`), and the originals are not touched. If it stops halfway, run it again and it carries on where it left off.
+- **Recycle Bin / Move to Trash.**
 - **Move duplicates to a folder**, so you can look at them before deleting them.
 - **CSV report** that opens in Excel.
-
-## Screenshots
-
-**Two folders, A and B:** duplicates are grouped, and the file being kept is ticked.
-
-![Two folders](screenshots/main.png)
 
 | Photo preview | Only in B |
 |---|---|
@@ -34,16 +34,16 @@ What you can do with the results:
 
 ![Collect what I keep](screenshots/collect.png)
 
-## Safety
+### Safety
 
 - FallenDupes never deletes anything permanently.
-- On Windows it refuses to use the Recycle Bin where Windows has none (NAS, USB sticks, memory cards), because there a delete would be permanent. Use *Move duplicates to a folder* instead.
+- On Windows it refuses to use the Recycle Bin where Windows has none (NAS, USB sticks, memory cards), because there a delete would be permanent. Use *Move duplicates* instead.
 - Before touching a duplicate it checks again that the file hasn't changed and that the copy being kept is still on disk. Every group always keeps at least one file.
 - Cloud-only files (OneDrive/Dropbox "online-only") are skipped, so they aren't downloaded.
 
-## Download
+### Download
 
-Get the zip for your system from [Releases](../../releases):
+Get the zip for your system from [Releases](../../releases/latest):
 
 | System | File |
 |---|---|
@@ -51,36 +51,92 @@ Get the zip for your system from [Releases](../../releases):
 | Mac with an Intel processor | `FallenDupes-vX.Y.Z-macOS-Intel.zip` |
 | Mac with Apple Silicon (M1–M4) | `FallenDupes-vX.Y.Z-macOS-AppleSilicon.zip` |
 
-macOS 12 (Monterey) or newer is required.
+**Windows:** the exe is not code-signed. If SmartScreen warns you, click **More info → Run anyway**.
 
-### First start on a Mac
+### On a Mac: what to do
 
-The app is not notarized by Apple, so macOS blocks it the first time:
+1. **Pick the right zip.** Apple menu → **About This Mac**: if it says **Chip: Apple M…**, take *AppleSilicon*; if it says **Processor: Intel…**, take *Intel*.
+2. You need **macOS 12 (Monterey) or newer**.
+3. Unzip it (double-click the zip) and drag **FallenDupes** to **Applications**.
+4. **First start.** The app isn't notarized by Apple (that costs $99/year), so macOS blocks it the first time:
+   - open FallenDupes once and close the message;
+   - go to **System Settings → Privacy & Security**, scroll down to *"FallenDupes was blocked…"*, click **Open Anyway** and confirm with your password;
+   - on macOS 12–14 you can instead right-click the app → **Open** → **Open**.
 
-1. Unzip it and move **FallenDupes** to **Applications**.
-2. Open it once. When macOS refuses, go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. On older macOS versions you can instead right-click the app → **Open** → **Open**.
-3. If macOS says the app "is damaged", run this once in Terminal:
+   You only do this once.
+5. If macOS says the app **"is damaged and can't be opened"**, open **Terminal** (Applications → Utilities) and run once:
    ```
    xattr -cr /Applications/FallenDupes.app
    ```
-   If it still doesn't start on Apple Silicon:
+   If it still doesn't start (Apple Silicon), also run:
    ```
    codesign --force --deep -s - /Applications/FallenDupes.app
    ```
+6. **Folder access.** The first time you scan Desktop, Documents, Downloads or an external/network drive, macOS asks whether FallenDupes may read them: click **Allow**. If a folder shows up empty or you refused: **System Settings → Privacy & Security → Full Disk Access** → turn on FallenDupes.
+7. The **Photos Library** is protected by macOS. For photos, export them to a normal folder first.
+8. **Move to Trash** sends duplicates to the Mac's Trash, where you can get them back.
 
-### Windows SmartScreen
+The app shows the same tips on its first start on a Mac:
 
-The exe is not code-signed. If SmartScreen warns you, click **More info → Run anyway**.
+![Mac welcome](screenshots/mac-welcome.png)
 
-## Settings
+### Settings
 
 - Windows: `%APPDATA%\FallenDupes\config.json`
 - macOS: `~/.config/FallenDupes/config.json`
 
 `log.txt` in the same folder lists every file that was moved.
 
+---
+
+## Română
+
+![FallenDupes în română](screenshots/main-ro.png)
+
+### Ce face
+
+- **Un folder:** caută dubluri în el și în subfoldere (alegi câte niveluri).
+- **Două foldere (A și B):** arată ce e în ambele, ce e doar în A și ce e doar în B. Util când verifici un backup sau un hard extern.
+- Compară după **conținut**, nu după nume: o poză redenumită e găsită, două fișiere cu același nume dar conținut diferit nu sunt dubluri.
+- Merge cu orice fel de fișiere: poze, muzică, documente, filme. La poze ai miniaturi și previzualizare.
+- În fiecare grup păstrează automat un fișier (cel mai vechi; la două foldere, cel din A). Poți schimba regula sau bifa tu.
+- **Adună ce păstrez:** copiază tot ce păstrezi într-un folder nou (de exemplu pe un hard mai mare), cu structura păstrată și fiecare copie verificată; nimic nu se suprascrie, originalele rămân neatinse, iar dacă se întrerupe o reiei de unde a rămas.
+- **În Coș**, **Mută dublurile** (într-un folder, ca să le verifici înainte să le ștergi), **Raport CSV** pentru Excel.
+- Nu șterge niciodată nimic definitiv. Pe NAS, stick sau card Windows nu are Coș, așa că aplicația nu te lasă să folosești Coșul acolo.
+
+### Descărcare
+
+Din [Releases](../../releases/latest) alege arhiva potrivită: **Windows**, **macOS-Intel** sau **macOS-AppleSilicon**.
+Pe Windows, dacă apare SmartScreen: **Mai multe informații → Rulează oricum**.
+
+### Pe Mac: ce ai de făcut
+
+1. **Alege arhiva potrivită.** Meniul Apple → **Despre acest Mac**: dacă scrie **Cip: Apple M…**, ia *AppleSilicon*; dacă scrie **Procesor: Intel…**, ia *Intel*.
+2. Ai nevoie de **macOS 12 (Monterey) sau mai nou**.
+3. Dezarhivează (dublu-click pe zip) și trage **FallenDupes** în **Aplicații**.
+4. **Prima pornire.** Aplicația nu e verificată de Apple (asta costă 99$/an), așa că macOS o blochează prima dată:
+   - deschide FallenDupes o dată și închide mesajul;
+   - mergi în **Setări sistem → Confidențialitate și securitate**, derulează la *„FallenDupes a fost blocat…”*, apasă **Deschide oricum** și confirmă cu parola;
+   - pe macOS 12–14 merge și: click dreapta pe aplicație → **Deschide** → **Deschide**.
+
+   Se face o singură dată.
+5. Dacă macOS spune că aplicația **„e deteriorată și nu poate fi deschisă”**, deschide **Terminal** (Aplicații → Utilitare) și rulează o dată:
+   ```
+   xattr -cr /Applications/FallenDupes.app
+   ```
+   Dacă tot nu pornește (Apple Silicon), rulează și:
+   ```
+   codesign --force --deep -s - /Applications/FallenDupes.app
+   ```
+6. **Acces la foldere.** Prima dată când scanezi Desktop, Documente, Descărcări sau un disc extern/de rețea, macOS întreabă dacă FallenDupes are voie să le citească: apasă **Permite**. Dacă un folder apare gol sau ai refuzat: **Setări sistem → Confidențialitate și securitate → Acces complet la disc** → pornește FallenDupes.
+7. **Biblioteca Fotografii** e protejată de macOS. Pentru poze, exportă-le întâi într-un folder obișnuit.
+8. **În Coș** trimite dublurile în Coșul Mac-ului, de unde le poți recupera.
+
+---
+
 ## Version history
 
+- **1.1.0**: English interface (RO / EN toggle; the first time it follows the system language). On a Mac: a welcome message about permissions and an access tip when files are missing. Detailed Mac instructions in English and Romanian.
 - **1.0.0**: first public release, for Windows and macOS (Intel and Apple Silicon).
 
 ## License
