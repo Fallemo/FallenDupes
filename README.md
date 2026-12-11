@@ -39,6 +39,10 @@ What you can do with the results:
 
 ![Collect what I keep](screenshots/collect.png)
 
+### Updates
+
+The **Updates** button at the top right looks for a new version on GitHub. With **Check automatically** ticked, it does this at start and every few hours. When there is a new version the button turns green: click it to see what's new, then **Update now**. The new version is downloaded, its SHA-256 is checked, the app is replaced and restarts, and your settings stay. On a Mac the app must be in a folder you can write to (Applications is fine). Versions older than 1.1.1 have to be replaced once by hand.
+
 ### Safety
 
 - FallenDupes never deletes anything permanently.
@@ -110,6 +114,10 @@ The app shows the same tips on its first start on a Mac:
 - **În Coș**, **Mută dublurile** (într-un folder, ca să le verifici înainte să le ștergi), **Raport CSV** pentru Excel.
 - Nu șterge niciodată nimic definitiv. Pe NAS, stick sau card Windows nu are Coș, așa că aplicația nu te lasă să folosești Coșul acolo.
 
+### Actualizări
+
+Butonul **Actualizări** din dreapta sus caută pe GitHub o versiune nouă. Cu **Verifică automat** bifat, face asta la pornire și la câteva ore. Când apare o versiune nouă, butonul devine verde: un click arată noutățile, apoi **Actualizează acum**. Se descarcă, se verifică (SHA-256), aplicația se înlocuiește și repornește, iar setările rămân. Pe Mac, aplicația trebuie să fie într-un folder unde ai drept de scriere (Aplicații e în regulă). Versiunile mai vechi de 1.1.1 se înlocuiesc o dată de mână.
+
 ### Descărcare
 
 Din [Releases](../../releases/latest) alege arhiva potrivită: **Windows**, **macOS-Intel** sau **macOS-AppleSilicon**.
@@ -142,7 +150,7 @@ Pe Windows, dacă apare SmartScreen: **Mai multe informații → Rulează oricum
 
 ## Version history
 
-- **1.1.1**: new **Merge folders**: with two folders, copies into the one with more space only what it is missing from the other, into the same subfolders. Fixed: unticking the only kept file of a group left the box looking empty (the file was still kept). Now the other file is kept instead; to keep them all, tick them all.
+- **1.1.1**: updates from inside the app (Updates button + Check automatically). New **Merge folders**: with two folders, copies into the one with more space only what it is missing from the other, into the same subfolders. Fixed: unticking the only kept file of a group left the box looking empty (the file was still kept). Now the other file is kept instead; to keep them all, tick them all.
 - **1.1.0**: English interface (RO / EN toggle; the first time it follows the system language). On a Mac: a welcome message about permissions and an access tip when files are missing. Detailed Mac instructions in English and Romanian.
 - **1.0.0**: first public release, for Windows and macOS (Intel and Apple Silicon).
 
