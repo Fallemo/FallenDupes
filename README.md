@@ -136,6 +136,7 @@ Pe Windows, dacă apare SmartScreen: **Mai multe informații → Rulează oricum
 
 ## Version history
 
+- **1.1.1**: fixed: unticking the only kept file of a group left the box looking empty (the file was still kept). Now the other file is kept instead; to keep them all, tick them all.
 - **1.1.0**: English interface (RO / EN toggle; the first time it follows the system language). On a Mac: a welcome message about permissions and an access tip when files are missing. Detailed Mac instructions in English and Romanian.
 - **1.0.0**: first public release, for Windows and macOS (Intel and Apple Silicon).
 
