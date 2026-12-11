@@ -22,6 +22,7 @@ The app speaks **English and Romanian**: switch with the RO / EN toggle in the t
 What you can do with the results:
 
 - **Collect what I keep:** copies everything you keep (unique files plus one copy from each group) into a new folder, for example on a bigger drive. The folder structure is preserved, every copy is verified, nothing is overwritten (a different file with the same name becomes `name (2)`), and the originals are not touched. If it stops halfway, run it again and it carries on where it left off.
+- **Merge folders** (two folders): copies into the folder on the drive with more space only what it is missing from the other one, into the same subfolders, so the two folders become one. What is already there, even under another name, is not copied again. Every copy is verified, nothing is overwritten, and the other folder is not touched.
 - **Recycle Bin / Move to Trash.**
 - **Move duplicates to a folder**, so you can look at them before deleting them.
 - **CSV report** that opens in Excel.
@@ -29,6 +30,10 @@ What you can do with the results:
 | Photo preview | Only in B |
 |---|---|
 | ![Photo preview](screenshots/photo-preview.png) | ![Only in B](screenshots/only-in-b.png) |
+
+**Merge folders:** you choose which folder to merge into (the one with more free space is suggested), then see what will be copied.
+
+![Merge folders](screenshots/merge.png)
 
 **Collect what I keep:** before anything is copied you see what will happen and whether it fits.
 
@@ -101,6 +106,7 @@ The app shows the same tips on its first start on a Mac:
 - Merge cu orice fel de fișiere: poze, muzică, documente, filme. La poze ai miniaturi și previzualizare.
 - În fiecare grup păstrează automat un fișier (cel mai vechi; la două foldere, cel din A). Poți schimba regula sau bifa tu.
 - **Adună ce păstrez:** copiază tot ce păstrezi într-un folder nou (de exemplu pe un hard mai mare), cu structura păstrată și fiecare copie verificată; nimic nu se suprascrie, originalele rămân neatinse, iar dacă se întrerupe o reiei de unde a rămas.
+- **Unește folderele** (la două foldere): copiază în folderul de pe discul cu mai mult spațiu doar ce îi lipsește din celălalt, în aceleași subfoldere, ca cele două foldere să devină unul. Ce există deja acolo, chiar și sub alt nume, nu se mai copiază; celălalt folder rămâne neatins.
 - **În Coș**, **Mută dublurile** (într-un folder, ca să le verifici înainte să le ștergi), **Raport CSV** pentru Excel.
 - Nu șterge niciodată nimic definitiv. Pe NAS, stick sau card Windows nu are Coș, așa că aplicația nu te lasă să folosești Coșul acolo.
 
@@ -136,7 +142,7 @@ Pe Windows, dacă apare SmartScreen: **Mai multe informații → Rulează oricum
 
 ## Version history
 
-- **1.1.1**: fixed: unticking the only kept file of a group left the box looking empty (the file was still kept). Now the other file is kept instead; to keep them all, tick them all.
+- **1.1.1**: new **Merge folders**: with two folders, copies into the one with more space only what it is missing from the other, into the same subfolders. Fixed: unticking the only kept file of a group left the box looking empty (the file was still kept). Now the other file is kept instead; to keep them all, tick them all.
 - **1.1.0**: English interface (RO / EN toggle; the first time it follows the system language). On a Mac: a welcome message about permissions and an access tip when files are missing. Detailed Mac instructions in English and Romanian.
 - **1.0.0**: first public release, for Windows and macOS (Intel and Apple Silicon).
 
